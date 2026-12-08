@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Engage With English 12A — Semester One Exam Practice Hub</title>
+  <meta name="claude:search" content="Interactive Grade 12 English exam practice hub for the Engage With English 12A coursebook. Students pick one of four themes and practise listening, vocabulary, grammar, reading and writing with instant feedback and a live score. Warm cream, crimson and teal design; similar to a quiz or revision app." />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: light;
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      --book-cream: #fbf7f0;
+      --book-sand: #f2eadc;
+      --book-border: #e2d5be;
+      --book-crimson: #9e1b32;
+      --book-crimson-dark: #7a1225;
+      --book-teal: #0f5c6e;
+      --book-teal-dark: #093f4c;
+      --book-ochre: #c27d2c;
+      --book-ink: #1e242b;
+    }
+    html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+      background-color: var(--book-cream);
+      color: var(--book-ink);
+    }
+    .custom-scrollbar::-webkit-scrollbar { height: 6px; width: 6px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(158, 27, 50, 0.28); border-radius: 9999px; }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-[#9e1b32] selection:text-white">
+  <div id="app" class="min-h-screen flex flex-col">
+    <header class="bg-white border-b border-[#e2d5be] sticky top-0 z-30 shadow-sm" style="top: env(safe-area-inset-top, 0px);">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div style="background: linear-gradient(135deg, var(--book-crimson) 0%, var(--book-teal-dark) 100%);" class="w-10 h-10 rounded-xl text-white flex items-center justify-center font-extrabold text-sm shadow-sm shrink-0">12A</div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900">Engage With English 12A Exam Hub</h1>
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#fdf2f4] text-[#9e1b32] border border-[#f2c4cd]">Semester One</span>
+            </div>
+            <p class="text-xs text-slate-600">
+              Prepared by <strong class="text-[#9e1b32]">SET: Sami Al-adawi</strong> • <strong class="text-[#093f4c]">Othman bin Mathoun School (5-12)</strong>
+            </p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button id="btn-spec-modal" type="button" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-[#f2eadc] hover:bg-[#e8dcc6] text-slate-900 border border-[#e2d5be] transition flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-[#9e1b32]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+            <span>Exam Spec Guide</span>
+          </button>
+          <div style="background-color: var(--book-teal-dark);" class="px-3.5 py-2 rounded-xl text-white text-xs sm:text-sm font-semibold flex items-center gap-2 shadow-sm">
+            <span class="text-amber-200">Score:</span>
+            <span id="header-score">0 / 0</span>
+          </div>
+        </div>
+      </div>
+      <div class="bg-[#f2eadc] border-t border-[#e2d5be]">
+        <div id="theme-tabs" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center gap-2 overflow-x-auto custom-scrollbar"></div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+      <section id="theme-banner" class="bg-white rounded-2xl border border-[#e2d5be] p-5 sm:p-6 shadow-sm"></section>
+      <section class="bg-white rounded-2xl border border-[#e2d5be] p-3 sm:p-4 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-2 flex-wrap" id="skill-tabs"></div>
+          <div class="flex items-center gap-2">
+            <button id="btn-reset-section" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-[#9e1b32] bg-[#fdf2f4] hover:bg-[#fae3e7] border border-[#f2c4cd] transition">Reset Section</button>
+          </div>
+        </div>
+      </section>
+      <section id="workspace" class="space-y-6"></section>
+    </main>
+
+    <footer class="bg-white border-t border-[#e2d5be] mt-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-600">
+        <p>Prepared by <strong class="text-[#9e1b32]">SET: Sami Al-adawi</strong> • <strong class="text-[#093f4c]">Othman bin Mathoun School (5-12)</strong> • <em>Engage With English 12A</em></p>
+        <p id="footer-status" class="font-semibold text-[#0f5c6e]">Ready for practice</p>
+      </div>
+    </footer>
+  </div>
+
+  <div id="spec-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 p-4">
+    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[88vh] overflow-y-auto custom-scrollbar border border-[#e2d5be] shadow-2xl p-6 space-y-5">
+      <div class="flex items-start justify-between gap-4 border-b border-[#e2d5be] pb-4">
+        <div>
+          <h2 class="text-lg sm:text-xl font-bold text-slate-900">Semester Exam Specifications &amp; Task Structure</h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">Prepared by <strong>SET: Sami Al-adawi</strong> • <strong>Othman bin Mathoun School (5-12)</strong></p>
+        </div>
+        <button id="btn-close-spec" type="button" class="p-2 rounded-xl text-slate-500 hover:bg-[#f2eadc] hover:text-slate-900 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+      <div class="bg-[#fbf7f0] border border-[#e2d5be] rounded-xl p-4 text-xs sm:text-sm text-slate-800 space-y-1">
+        <p class="font-semibold text-[#9e1b32]">Coursebook &amp; Exam Alignment:</p>
+        <p>Aligned with <strong>Engage With English 12A</strong> (Themes 1–4: Retail Therapy, Starting University, Tourism and Hospitality, Travel and Transport) and Semester One exam task formats across LST, VCB, GRM, RDG, and WRT.</p>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="bg-[#f2eadc] text-slate-900 border-b border-[#e2d5be]">
+              <th class="p-3 font-semibold">Component</th><th class="p-3 font-semibold">Input / Materials</th><th class="p-3 font-semibold">Student Tasks</th><th class="p-3 font-semibold">Exam Strategy</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#e2d5be]">
+            <tr><td class="p-3 font-bold text-[#9e1b32]">LST (1 &amp; 2)</td><td class="p-3 text-slate-700">Interactive dialogue &amp; informative talk with built-in voice/audio playback &amp; transcript toggle.</td><td class="p-3 text-slate-700">3-option MCQ, Short Wh-Questions, and True / False statements.</td><td class="p-3 text-slate-700">Predict key vocabulary before listening; listen twice for detail and speaker attitude.</td></tr>
+            <tr><td class="p-3 font-bold text-[#9e1b32]">VCB</td><td class="p-3 text-slate-700">Theme vocabulary, collocations, word meanings in context, and gap-fill texts.</td><td class="p-3 text-slate-700">4-option MCQ gap-fill &amp; contextual meaning matching.</td><td class="p-3 text-slate-700">Check part of speech and surrounding collocations before picking an option.</td></tr>
+            <tr><td class="p-3 font-bold text-[#9e1b32]">GRM</td><td class="p-3 text-slate-700">Dialogue &amp; sentence items targeting Grade 12A grammar: Past Simple/Passive, Past Perfect, First Conditionals, Present Perfect/Continuous.</td><td class="p-3 text-slate-700">Multiple-choice gap-fill &amp; tense/form selection.</td><td class="p-3 text-slate-700">Identify time markers, sequence of past events, or conditional clauses.</td></tr>
+            <tr><td class="p-3 font-bold text-[#9e1b32]">RDG (1 &amp; 2)</td><td class="p-3 text-slate-700">Narrative, informative, and evaluative texts grounded in Grade 12A themes.</td><td class="p-3 text-slate-700">3-option MCQ, concise gap-fill, short Wh-questions, and True / False.</td><td class="p-3 text-slate-700">Skim for gist first, scan for specific facts, and verify exact wording for gap-fills.</td></tr>
+            <tr><td class="p-3 font-bold text-[#9e1b32]">WRT (1 &amp; 2)</td><td class="p-3 text-slate-700">Guided prompts, letters, and evaluative/narrative/informative essays.</td><td class="p-3 text-slate-700">Live word counter, checklist self-assessment, and model answer comparison.</td><td class="p-3 text-slate-700">Plan key ideas, use cohesive conjunctions, and meet the minimum word count.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    const CURRICULUM_DATA = [
+      {
+        id: 'theme-1', number: 1, title: 'Retail Therapy',
+        subtitle: 'Trade, Branding, Shopping Habits & Advertising Ethics',
+        units: 'Units 1–5 • Across Cultures (Egypt) • Reading for Pleasure (Ethics & Advertising)',
+        grammarFocus: 'Past Simple & Past Simple Passive',
+        vocabFocus: 'Trading, Brand Identity, Shopaholics, Make/Do Collocations, Ad Adjectives',
+        skills: {
+          LST: {
+            specLabel: 'LST • Listening Comprehension (Dialogue & Informative Talk)',
+            instructions: 'Listen to the recording (you can replay it twice just like the exam) and complete the MCQ, Short Wh-Questions, and True/False tasks.',
+            audioTitle: 'Tour Guide Talk: Shopping in Muscat — Souqs vs. Modern Malls',
+            speakerInfo: '2 Speakers (Tour Guide & Visitor) • ~265 words',
+            transcript: [
+              { speaker: 'Guide', text: 'Welcome to Muscat! Many visitors love comparing our traditional souqs with modern shopping malls.' },
+              { speaker: 'Visitor', text: 'I noticed Muttrah Souq has narrow passages with tiny shops and strong frankincense scents.' },
+              { speaker: 'Guide', text: 'That is right. Souqs offer old-fashioned charm, friendly shopkeepers, and opportunities for bargaining on silver, spices, and shawls.' },
+              { speaker: 'Visitor', text: 'What about the big malls we passed earlier?' },
+              { speaker: 'Guide', text: 'Shopping malls feature bright lights, wide walkways, coffee bars, restaurants, and international brand names. Many shoppers enjoy easy customer parking and air-conditioned comfort, especially in hot weather.' },
+              { speaker: 'Visitor', text: 'Do local people prefer one over the other?' },
+              { speaker: 'Guide', text: 'Most residents use malls for weekly groceries, clothes, and dining out, while visiting souqs when they want traditional gifts or lively negotiation.' }
+            ],
+            mcq: [
+              { id: 't1-lst-m1', q: '1. What is one feature the guide mentions about traditional souqs?', options: ['Wide walkways and escalators', 'Opportunities for bargaining', 'High-speed train stations'], answer: 1, explanation: 'The guide states that souqs offer old-fashioned charm, friendly shopkeepers, and opportunities for bargaining.' },
+              { id: 't1-lst-m2', q: '2. Which facility is specifically associated with modern shopping malls in the talk?', options: ['Narrow passages with tiny shops', 'Coffee bars and restaurants', 'Open-air desert tents'], answer: 1, explanation: 'The guide notes that shopping malls have coffee bars, restaurants, bright lights, wide walkways, and brand names.' },
+              { id: 't1-lst-m3', q: '3. Why do many shoppers appreciate modern malls during warm weather?', options: ['Air-conditioned comfort and easy parking', 'Lower prices on all spices', 'No crowds at any time'], answer: 0, explanation: 'The guide mentions easy customer parking and air-conditioned comfort, especially in hot weather.' }
+            ],
+            wh: [
+              { id: 't1-lst-w1', q: '4. What traditional items does the guide mention bargaining for in souqs?', accepted: ['silver', 'spices', 'shawls', 'silver, spices, and shawls'], sampleAnswer: 'Silver, spices, and shawls.' },
+              { id: 't1-lst-w2', q: '5. What do most local residents use shopping malls for?', accepted: ['groceries', 'clothes', 'dining out', 'weekly groceries', 'groceries, clothes, and dining out'], sampleAnswer: 'Weekly groceries, clothes, and dining out.' }
+            ],
+            tf: [
+              { id: 't1-lst-tf1', q: '6. The visitor says Muttrah Souq has wide walkways and large department stores.', answer: false, explanation: 'False — the visitor mentions narrow passages with tiny shops.' },
+              { id: 't1-lst-tf2', q: '7. Residents sometimes visit souqs when looking for traditional gifts.', answer: true, explanation: 'True — the guide says they visit souqs for traditional gifts or lively negotiation.' }
+            ]
+          },
+          VCB: {
+            specLabel: 'VCB • Vocabulary in Context & Collocations',
+            instructions: 'Read the short passage on modern retail and branding. Choose the best word from the four options for each gap.',
+            passageTitle: 'Brands, Bargains, and Consumer Habits',
+            passageParts: [
+              'For thousands of years, merchants have traded goods across land and sea. Today, companies rely on clever marketing, memorable slogans, and recognizable logos to ',
+              ' consumers to buy their products. While some people enjoy hunting for ',
+              ' in traditional markets, others become ',
+              ' buyers who shop to lift their mood. However, ',
+              ' spending without self-restraint can lead to heavy credit card debt or even ',
+              '.'
+            ],
+            gaps: [
+              { id: 't1-vcb-1', num: 1, options: ['persuade', 'export', 'glides', 'acclimatise'], answer: 0, explanation: 'Companies use slogans and logos to "persuade" consumers to buy.' },
+              { id: 't1-vcb-2', num: 2, options: ['deadlines', 'bargains', 'simulators', 'canyons'], answer: 1, explanation: '"Bargains" refers to good deals or items bought at a lower price.' },
+              { id: 't1-vcb-3', num: 3, options: ['compulsive', 'inedible', 'rural', 'severe'], answer: 0, explanation: '"Compulsive buyers" feel an uncontrollable urge to shop.' },
+              { id: 't1-vcb-4', num: 4, options: ['affluent', 'excessive', 'fragrant', 'conventional'], answer: 1, explanation: '"Excessive spending" means spending too much money.' },
+              { id: 't1-vcb-5', num: 5, options: ['bankruptcy', 'accommodation', 'congestion', 'expedition'], answer: 0, explanation: '"Bankruptcy" is the state of being unable to pay one\'s debts.' }
+            ]
+          },
+          GRM: {
+            specLabel: 'GRM • Grammar in Context (Past Simple & Past Simple Passive)',
+            instructions: 'Complete the dialogue about branding and trade using the correct verb form.',
+            dialogueTitle: 'A Conversation About Logos and Trade',
+            items: [
+              { id: 't1-grm-1', speaker: 'Salim', before: 'Did you read how Oman Air\'s modern logo ', after: ' in 2008?', options: ['was created', 'created'], answer: 0, explanation: 'Past Simple Passive (was + past participle) is used because the logo is the receiver of the action.' },
+              { id: 't1-grm-2', speaker: 'Nadia', before: 'Yes! Designers ', after: ' a swirl of frankincense smoke to represent Omani heritage.', options: ['chose', 'were chosen'], answer: 0, explanation: 'Past Simple Active ("chose") is used because "Designers" performed the action.' },
+              { id: 't1-grm-3', speaker: 'Salim', before: 'In ancient times, frankincense ', after: ' from Dhofar to Egypt, Greece, and India.', options: ['exported', 'was exported'], answer: 1, explanation: 'Past Simple Passive ("was exported") emphasizes the action on frankincense.' },
+              { id: 't1-grm-4', speaker: 'Nadia', before: 'Caravans also ', after: ' along the Silk Road carrying silk, spices, and perfumes.', options: ['travelled', 'were travelled'], answer: 0, explanation: '"Travelled" is an active past simple verb describing what caravans did.' },
+              { id: 't1-grm-5', speaker: 'Salim', before: 'And in 1968, Campbell\'s Soup ', after: ' criticised for placing marbles in a soup bowl during an ad shoot.', options: ['was', 'were'], answer: 0, explanation: '"Campbell\'s Soup" (a single company/brand name) takes singular "was".' }
+            ]
+          },
+          RDG: {
+            specLabel: 'RDG • Reading Comprehension (Evaluative & Informative Text)',
+            instructions: 'Read the passage below carefully and answer Task 1 (MCQ), Task 2 (Gap-Fill, max 2 words), Task 3 (Short Wh-Questions), and Task 4 (True/False).',
+            readingTitle: 'Truth, Persuasion, and Ethics in Modern Advertising',
+            readingText: `Advertisements surround us every day on television, billboards, magazines, and social media. While the primary aim of advertising is to persuade consumers to notice and buy a product, companies must also act ethically. Inaccurate or misleading claims can damage a brand's reputation and trigger public complaints.
+
+Historically, rules around advertising were much looser. In the mid-twentieth century, some companies made bold claims—such as stating that "four out of five doctors" recommended a remedy—without providing clear evidence of how many professionals were actually surveyed. Today, advertising standards and consumer protection bodies are much stricter, requiring companies to be careful not to deceive the public.
+
+Advertisers also sometimes use "mock-ups" or substitutes during filming when real products cannot withstand studio conditions. For instance, hot studio lights can quickly melt real ice cream, so stylists have occasionally used alternatives that look similar on camera. Critics argue that using substitutes can mislead viewers if the result exaggerates what the buyer actually receives. Similarly, when fast-food or sugary products are promoted heavily, public health experts remind consumers to read nutritional details and make balanced choices rather than relying solely on catchy slogans.`,
+            mcq: [
+              { id: 't1-rdg-m1', q: '1. According to the first paragraph, what is the main purpose of advertising?', options: ['To persuade people to notice and buy products', 'To replace consumer protection laws', 'To stop companies from using logos'], answer: 0, explanation: 'Paragraph 1 states that the primary aim of advertising is to persuade consumers to notice and buy a product.' },
+              { id: 't1-rdg-m2', q: '2. Why were real products sometimes replaced during older film shoots?', options: ['Real products were too expensive to ship', 'Hot studio lights could cause items like ice cream to melt quickly', 'Cameras could not record real colours'], answer: 1, explanation: 'Paragraph 3 explains that hot studio lights can quickly melt real ice cream.' }
+            ],
+            gapFill: [
+              { id: 't1-rdg-g1', before: '3. Misleading claims can harm a company\'s ', after: ' and cause public complaints. (max 2 words)', accepted: ['reputation'], sampleAnswer: 'reputation' },
+              { id: 't1-rdg-g2', before: '4. Health experts advise buyers to check ', after: ' instead of trusting only slogans. (max 2 words)', accepted: ['nutritional details', 'details'], sampleAnswer: 'nutritional details' }
+            ],
+            wh: [
+              { id: 't1-rdg-w1', q: '5. What was missing from older "four out of five doctors" style claims?', accepted: ['clear evidence', 'evidence', 'how many professionals were surveyed', 'survey details'], sampleAnswer: 'Clear evidence of how many professionals were surveyed.' },
+              { id: 't1-rdg-w2', q: '6. What concern do critics have about using substitutes or mock-ups in ads?', accepted: ['mislead viewers', 'exaggerates', 'exaggerate', 'misleading'], sampleAnswer: 'They can mislead viewers or exaggerate what the buyer actually receives.' }
+            ],
+            tf: [
+              { id: 't1-rdg-tf1', q: '7. Modern advertising rules allow companies to make unsupported claims freely.', answer: false, explanation: 'False — modern standards are stricter and companies must avoid deceiving the public.' },
+              { id: 't1-rdg-tf2', q: '8. The text encourages consumers to make balanced choices.', answer: true, explanation: 'True — the final sentence highlights making balanced choices.' }
+            ]
+          },
+          WRT: {
+            specLabel: 'WRT • Evaluative Writing (120–160 words)',
+            instructions: 'Write an evaluative paragraph/essay evaluating an advertisement. State what the ad promotes, explain what makes it appealing or misleading, and give your overall judgement.',
+            prompt: 'Some advertisements attract customers with catchy slogans and bright visuals, while others exaggerate product benefits. Write an evaluation of an advertisement you have seen recently. Discuss its strengths, any potential drawbacks or misleading elements, and whether you find it effective.',
+            minWords: 100,
+            checklist: [
+              'Clear introduction naming the advertised product/service and its target audience',
+              'Evaluation of persuasive techniques (slogan, visuals, emotion, or price offers)',
+              'Balanced view mentioning limitations, exaggeration, or ethical aspects',
+              'Clear concluding judgement supported by reasons'
+            ],
+            modelAnswer: `A recent advertisement for an Omani bottled spring water brand caught my attention because of its clean design and calm mountain imagery. The ad uses a short, memorable slogan highlighting purity and freshness, which appeals strongly to families and active people living in warm climates. The visual contrast between cool mountain springs and bright sunlight makes the product look refreshing and trustworthy.
+
+However, like many beverage adverts, it focuses almost entirely on lifestyle and freshness rather than practical details such as bottle size or recycling reminders. While the imagery is visually appealing, consumers should still compare prices and check environmental responsibility when buying bottled water every day.
+
+Overall, I find the advertisement effective because it builds a clear, positive identity without relying on extreme exaggeration. If the company also highlights eco-friendly packaging more clearly, the message would be even stronger for conscious shoppers.`
+          }
+        }
+      },
+      {
+        id: 'theme-2', number: 2, title: 'Starting University',
+        subtitle: 'Transition from School, Campus Life, Studying Abroad & Formal/Informal Style',
+        units: 'Units 1–5 • Across Cultures (France) • Reading for Pleasure (Rumaitha Al Busaidi)',
+        grammarFocus: 'Past Perfect (Events Before Past Events, Regrets with Wish/If Only, Reported Speech)',
+        vocabFocus: 'Campus, Transition, Apprehensive, Homesick, Deadline, Prioritise, Accommodation',
+        skills: {
+          LST: {
+            specLabel: 'LST • Listening Comprehension (Orientation & Campus Support)',
+            instructions: 'Listen to the orientation briefing for first-year university students and answer all questions.',
+            audioTitle: 'Orientation Briefing: Surviving Your First Month at University',
+            speakerInfo: 'University Student Advisor • ~255 words',
+            transcript: [
+              { speaker: 'Advisor', text: 'Good morning, everyone, and welcome to your first week on campus. It is completely normal to feel a mix of excitement and nervousness as you make this big transition from school to university.' },
+              { speaker: 'Advisor', text: 'During your first few weeks, many students find it hard to manage their own schedules or find their way between lecture halls and libraries. Please pick up a campus map from the student support desk and check your timetable daily.' },
+              { speaker: 'Advisor', text: 'Time management is crucial here. Unlike school, where teachers remind you daily, university lecturers expect you to track assignment deadlines yourself and start essays early rather than the night before.' },
+              { speaker: 'Advisor', text: 'If you live away from home, you might feel homesick at first. Calling family regularly, joining a student club, and eating well will help you build confidence and independence.' },
+              { speaker: 'Advisor', text: 'Remember, tutors and student support staff are here to help whenever you feel stuck.' }
+            ],
+            mcq: [
+              { id: 't2-lst-m1', q: '1. How does the advisor describe feelings during the transition to university?', options: ['A mix of excitement and nervousness', 'Total boredom for most students', 'Impossible to overcome'], answer: 0, explanation: 'The advisor says it is normal to feel a mix of excitement and nervousness.' },
+              { id: 't2-lst-m2', q: '2. What key difference between school and university does the advisor highlight?', options: ['There are no libraries at university', 'Students must track assignment deadlines themselves rather than relying on daily reminders', 'University classes never have deadlines'], answer: 1, explanation: 'University lecturers expect students to track deadlines themselves and start essays early.' },
+              { id: 't2-lst-m3', q: '3. What is recommended to reduce homesickness when living away from home?', options: ['Avoiding all campus activities', 'Calling family regularly and joining a student club', 'Skipping meals and sleep'], answer: 1, explanation: 'Calling family regularly, joining a club, and eating well help build confidence.' }
+            ],
+            wh: [
+              { id: 't2-lst-w1', q: '4. Where can students get a campus map according to the talk?', accepted: ['student support desk', 'support desk', 'the student support desk'], sampleAnswer: 'From the student support desk.' },
+              { id: 't2-lst-w2', q: '5. Who can students turn to when they feel stuck?', accepted: ['tutors', 'student support staff', 'tutors and student support staff'], sampleAnswer: 'Tutors and student support staff.' }
+            ],
+            tf: [
+              { id: 't2-lst-tf1', q: '6. The advisor suggests leaving essays until the night before they are due.', answer: false, explanation: 'False — students are advised to start essays early.' },
+              { id: 't2-lst-tf2', q: '7. Checking your timetable daily is mentioned as helpful advice.', answer: true, explanation: 'True — the advisor tells students to check their timetable daily.' }
+            ]
+          },
+          VCB: {
+            specLabel: 'VCB • Vocabulary in Context (University & Study Abroad)',
+            instructions: 'Complete the text about starting university and studying abroad by selecting the best option for each gap.',
+            passageTitle: 'Preparing for Higher Education',
+            passageParts: [
+              'Moving from school to university is a major ',
+              ' that brings new responsibilities. Before travelling abroad, prospective students should research university ',
+              ' to see what support services and student clubs are available. Learning to cook and budget helps ',
+              ' stress when living independently. Students must also ',
+              ' urgent tasks so they never miss an important ',
+              '.'
+            ],
+            gaps: [
+              { id: 't2-vcb-1', num: 1, options: ['transition', 'congestion', 'fatality', 'voyage'], answer: 0, explanation: '"Transition" means a change from one stage or situation to another.' },
+              { id: 't2-vcb-2', num: 2, options: ['accommodation', 'simulators', 'canyons', 'amenities'], answer: 0, explanation: '"Accommodation" refers to places where students live.' },
+              { id: 't2-vcb-3', num: 3, options: ['reduce', 'export', 'glare', 'emit'], answer: 0, explanation: '"Reduce" means to make smaller or less severe.' },
+              { id: 't2-vcb-4', num: 4, options: ['prioritise', 'glamorise', 'fluctuate', 'demolish'], answer: 0, explanation: '"Prioritise" means putting tasks in order of importance.' },
+              { id: 't2-vcb-5', num: 5, options: ['deadline', 'bargain', 'menu', 'forecast'], answer: 0, explanation: 'A "deadline" is the date or time by which work must be completed.' }
+            ]
+          },
+          GRM: {
+            specLabel: 'GRM • Grammar in Context (Past Perfect)',
+            instructions: 'Choose the correct verb form to complete each sentence about past events, regrets, and reported speech.',
+            dialogueTitle: 'Reflecting on First-Year Experiences',
+            items: [
+              { id: 't2-grm-1', speaker: 'Faisal', before: 'By the time I reached the lecture hall, the professor ', after: ' already started explaining the syllabus.', options: ['had', 'has'], answer: 0, explanation: 'Past Perfect ("had started") shows an action completed before another past event.' },
+              { id: 't2-grm-2', speaker: 'Muna', before: 'I wish I ', after: ' my essay two days earlier instead of staying up until 2 a.m.', options: ['had started', 'start'], answer: 0, explanation: '"Wish + Past Perfect" expresses a regret about a past situation.' },
+              { id: 't2-grm-3', speaker: 'Faisal', before: 'Before moving to Muscat, Abdullah ', after: ' never lived away from his family.', options: ['had', 'was'], answer: 0, explanation: '"Had never lived" describes a past experience prior to another past time.' },
+              { id: 't2-grm-4', speaker: 'Advisor', before: 'The coordinator asked whether the new students ', after: ' completed their placement test.', options: ['had', 'have'], answer: 0, explanation: 'In reported speech following a past reporting verb ("asked"), present perfect shifts to past perfect.' },
+              { id: 't2-grm-5', speaker: 'Muna', before: 'If only I ', after: ' a campus map before my first morning!', options: ['had downloaded', 'download'], answer: 0, explanation: '"If only + Past Perfect" expresses regret over not having done something in the past.' }
+            ]
+          },
+          RDG: {
+            specLabel: 'RDG • Reading Comprehension (Narrative & Informative Text)',
+            instructions: 'Read the passage below and complete all four reading tasks.',
+            readingTitle: 'Building Independence Away From Home',
+            readingText: `For many Grade 12 graduates in Oman, receiving a university offer marks the start of an exciting yet unfamiliar chapter. Whether a student joins a local institution or travels overseas to study, higher education demands greater independence than secondary school.
+
+During the opening weeks, newcomers often face practical challenges. Finding unfamiliar buildings on a large campus, adjusting to independent study hours, and balancing coursework with rest can feel overwhelming at first. Students who live in halls of residence or shared accommodation also learn everyday life skills, such as budgeting money, preparing simple meals, and managing laundry.
+
+Research and student experiences show that attitude plays a major role in how smoothly a student adapts. Those who stay open-minded, ask tutors for guidance when coursework is unclear, and join academic or sports societies tend to settle in faster. Over time, initial homesickness usually fades as new routines take shape and friendships grow. Rather than expecting perfection from day one, successful students treat early mistakes—such as misjudging travel time or misreading a schedule—as lessons that build resilience for future careers.`,
+            mcq: [
+              { id: 't2-rdg-m1', q: '1. What does higher education require more of compared with secondary school?', options: ['Greater independence', 'Fewer study hours', 'Avoiding all clubs'], answer: 0, explanation: 'Paragraph 1 states that higher education demands greater independence than secondary school.' },
+              { id: 't2-rdg-m2', q: '2. How do successful students view early mistakes according to the final paragraph?', options: ['As reasons to quit university', 'As lessons that build resilience for future careers', 'As something only foreign students experience'], answer: 1, explanation: 'The text says they treat early mistakes as lessons that build resilience for future careers.' }
+            ],
+            gapFill: [
+              { id: 't2-rdg-g1', before: '3. Students in shared accommodation practice life skills like ', after: ' money and preparing meals. (max 2 words)', accepted: ['budgeting'], sampleAnswer: 'budgeting' },
+              { id: 't2-rdg-g2', before: '4. Initial ', after: ' often fades as routines and friendships develop. (max 2 words)', accepted: ['homesickness'], sampleAnswer: 'homesickness' }
+            ],
+            wh: [
+              { id: 't2-rdg-w1', q: '5. Name two practical challenges newcomers may face during the opening weeks.', accepted: ['finding unfamiliar buildings', 'independent study hours', 'balancing coursework', 'campus', 'timetable'], sampleAnswer: 'Finding unfamiliar buildings on campus and adjusting to independent study hours.' },
+              { id: 't2-rdg-w2', q: '6. What helps students settle in faster besides having an open mind?', accepted: ['asking tutors', 'join', 'societies', 'clubs', 'asking tutors for guidance'], sampleAnswer: 'Asking tutors for guidance and joining academic or sports societies.' }
+            ],
+            tf: [
+              { id: 't2-rdg-tf1', q: '7. The passage suggests students should expect perfection from their very first day.', answer: false, explanation: 'False — it explicitly says "Rather than expecting perfection from day one".' },
+              { id: 't2-rdg-tf2', q: '8. Joining student societies is mentioned as a helpful step.', answer: true, explanation: 'True — joining academic or sports societies helps students settle in faster.' }
+            ]
+          },
+          WRT: {
+            specLabel: 'WRT • Letter / Interactive Essay Writing (120–160 words)',
+            instructions: 'Write a letter to your new English teacher or a short essay about starting university/further study. Use appropriate tone, clear paragraphs, and accurate punctuation.',
+            prompt: 'Your new English course coordinator has invited you to write a letter introducing yourself to your English teacher. Mention your background and interests, how you feel about starting university or further study, your study goals, and what kind of support helps you learn best.',
+            minWords: 100,
+            checklist: [
+              'Appropriate salutation and polite closing (e.g., Dear Teacher / Best wishes)',
+              'Information about interests, spare time, or background',
+              'Clear explanation of goals and feelings about starting further study',
+              'Accurate capital letters, commas, apostrophes, and full stops'
+            ],
+            modelAnswer: `Dear English Teacher,
+
+I am writing to introduce myself as I begin this new stage of my studies. My name is Salim, and I recently graduated from secondary school in Oman. In my spare time, I enjoy reading short articles, playing football with friends, and learning how to use new digital tools for research.
+
+Starting university is both exciting and slightly challenging because there is more independent work than at school. However, I am eager to improve my academic English, especially reading speed, vocabulary building, and essay writing, so I can feel confident in lectures and presentations.
+
+I learn best when expectations are clear and when I have opportunities to practise speaking and receiving constructive feedback. I am also trying to manage my time well so I never leave assignments until the last minute. Thank you for your guidance this semester.
+
+Best wishes,
+Salim`
+          }
+        }
+      },
+      {
+        id: 'theme-3', number: 3, title: 'Tourism and Hospitality',
+        subtitle: 'Destinations in Oman, Hospitality Careers, Customer Service & Narrative Essays',
+        units: 'Units 1–5 • Across Cultures (Canada) • Reading for Pleasure (Issa Al Lamki)',
+        grammarFocus: 'First Conditionals (If + Present, Future / Modals: should, can, might, may, need to)',
+        vocabFocus: 'Canyon, Trek, Wildlife, Awesome, Hospitality Careers, Complaining & Apologies',
+        skills: {
+          LST: {
+            specLabel: 'LST • Listening Comprehension (Course Enquiry & Hotel Complaint)',
+            instructions: 'Listen to the conversation between a student enquiring about tourism/events management and an admissions officer, then answer all questions.',
+            audioTitle: 'Admissions Enquiry: Tourism, Hospitality & Events Management',
+            speakerInfo: 'Admissions Officer & Prospective Student • ~250 words',
+            transcript: [
+              { speaker: 'Student', text: 'Good morning. Could you tell me about the events management and hospitality programmes here?' },
+              { speaker: 'Officer', text: 'Certainly. Our programmes prepare students for careers in hotels, resorts, travel agencies, and event organisation.' },
+              { speaker: 'Student', text: 'I am particularly interested in events management. What kinds of events does the course cover?' },
+              { speaker: 'Officer', text: 'Students learn how to plan conventions, cultural festivals, exhibitions, and corporate gatherings. You also complete practical training so you understand guest service and problem solving.' },
+              { speaker: 'Student', text: 'Do graduates have to work locally, or can they apply internationally?' },
+              { speaker: 'Officer', text: 'Hospitality skills are in demand globally, so graduates can work in Oman as well as internationally, depending on their career goals.' }
+            ],
+            mcq: [
+              { id: 't3-lst-m1', q: '1. Which programme is the student especially interested in?', options: ['Events management', 'Marine engineering', 'Civil aviation'], answer: 0, explanation: 'The student says she is particularly interested in events management.' },
+              { id: 't3-lst-m2', q: '2. Which type of event is mentioned as part of the course?', options: ['Conventions and festivals', 'Space launches', 'Deep-sea mining'], answer: 0, explanation: 'The officer mentions planning conventions, cultural festivals, exhibitions, and corporate gatherings.' },
+              { id: 't3-lst-m3', q: '3. Where can graduates work after completing their training?', options: ['Only in one city', 'In Oman or internationally', 'Only in summer'], answer: 1, explanation: 'The officer states graduates can work in Oman as well as internationally.' }
+            ],
+            wh: [
+              { id: 't3-lst-w1', q: '4. Name two workplaces mentioned for hospitality careers.', accepted: ['hotels', 'resorts', 'travel agencies', 'hotels and resorts'], sampleAnswer: 'Hotels, resorts, or travel agencies.' },
+              { id: 't3-lst-w2', q: '5. What do students gain during practical training?', accepted: ['guest service', 'problem solving', 'understand guest service'], sampleAnswer: 'An understanding of guest service and problem solving.' }
+            ],
+            tf: [
+              { id: 't3-lst-tf1', q: '6. The programme includes only classroom theory with no practical training.', answer: false, explanation: 'False — students complete practical training.' },
+              { id: 't3-lst-tf2', q: '7. Hospitality qualifications can open doors to international opportunities.', answer: true, explanation: 'True — hospitality skills are in demand globally.' }
+            ]
+          },
+          VCB: {
+            specLabel: 'VCB • Vocabulary in Context (Tourism, Geography & Parts of Speech)',
+            instructions: 'Choose the most accurate vocabulary item to complete each sentence in this travel guide excerpt.',
+            passageTitle: 'Exploring Landscapes and Heritage',
+            passageParts: [
+              'Oman attracts visitors with a rich ',
+              ' of landscapes, from golden desert dunes to coastal beaches and mountain peaks. Adventurous travellers often ',
+              ' along rugged mountain trails or gaze into a deep ',
+              ' such as Wadi Ghul. Visitors also admire traditional handicrafts and feel ',
+              ' of Oman\'s living heritage, while international tourism continues to grow ',
+              ' year after year.'
+            ],
+            gaps: [
+              { id: 't3-vcb-1', num: 1, options: ['variety', 'congestion', 'deadline', 'simulator'], answer: 0, explanation: '"Variety" means a range of different things or types.' },
+              { id: 't3-vcb-2', num: 2, options: ['trek', 'emit', 'glare', 'apologise'], answer: 0, explanation: '"Trek" means to go on a long, challenging walk or journey.' },
+              { id: 't3-vcb-3', num: 3, options: ['canyon', 'budget', 'timetable', 'slogan'], answer: 0, explanation: 'A "canyon" is a deep valley with steep sides.' },
+              { id: 't3-vcb-4', num: 4, options: ['proud', 'inedible', 'anxious', 'empty'], answer: 0, explanation: '"Proud" expresses feeling pleased and satisfied about achievements or heritage.' },
+              { id: 't3-vcb-5', num: 5, options: ['steadily', 'rarely', 'angrily', 'loudly'], answer: 0, explanation: '"Steadily" (adverb) describes gradual, continuous growth.' }
+            ]
+          },
+          GRM: {
+            specLabel: 'GRM • Grammar in Context (First Conditionals & Modals)',
+            instructions: 'Select the grammatically correct verb or modal form for each first conditional sentence.',
+            dialogueTitle: 'Tourism Tips & Hospitality Rules',
+            items: [
+              { id: 't3-grm-1', speaker: 'Guide', before: 'If you ', after: ' in the desert during summer, you should carry plenty of drinking water.', options: ['camp', 'will camp'], answer: 0, explanation: 'First conditional "if-clause" uses the present simple ("camp"), paired with "should + base verb".' },
+              { id: 't3-grm-2', speaker: 'Trainer', before: 'If a chef manages kitchen staff well, service ', after: ' much smoother during busy hours.', options: ['will be', 'was'], answer: 0, explanation: 'Main clause in a standard first conditional uses future "will + base verb".' },
+              { id: 't3-grm-3', speaker: 'Receptionist', before: 'If a guest complains about a noisy room, we ', after: ' offer a quiet room right away.', options: ['can', 'did'], answer: 0, explanation: '"Can" expresses ability or an available option in the result clause.' },
+              { id: 't3-grm-4', speaker: 'Advisor', before: 'If you speak foreign languages, you ', after: ' find exciting roles as a tour guide.', options: ['might', 'had'], answer: 0, explanation: '"Might" expresses possibility in the result clause.' },
+              { id: 't3-grm-5', speaker: 'Manager', before: 'If a hotel wants satisfied guests, staff ', after: ' to listen patiently to feedback.', options: ['need', 'needed'], answer: 0, explanation: '"Need to" expresses necessity in a present/future general condition.' }
+            ]
+          },
+          RDG: {
+            specLabel: 'RDG • Reading Comprehension (Narrative & Informative Text)',
+            instructions: 'Read the passage below and complete all four reading tasks.',
+            readingTitle: 'A Day in the Life of a Mountain Tour Guide',
+            readingText: `Hamed has worked as a licensed tour guide in northern Oman for seven years. Because travellers arrive with different interests—from photography and geology to local history—no two tours are ever identical.
+
+Early one morning, Hamed led a small group of visitors up a winding mountain road toward a high plateau. Before setting off, he checked that everyone wore sturdy hiking shoes, brought sun hats, and carried enough water. Along the route, he pointed out ancient terrace farms and explained how traditional irrigation channels, known as aflaj, distribute water fairly among villagers.
+
+Halfway through the trip, light mist rolled across the ridge and made a section of the path slippery. Rather than rushing ahead, Hamed paused the group, suggested a safer route, and answered questions about local plants and birdlife. The visitors thanked him for keeping the walk relaxed and informative, and several took memorable photographs of the valley below. At the end of the day, Hamed noted that strong communication, patience, and safety awareness matter just as much as knowing historical facts.`,
+            mcq: [
+              { id: 't3-rdg-m1', q: '1. Why does Hamed say no two tours are ever identical?', options: ['Travellers arrive with different interests', 'The mountain road closes every hour', 'He never visits the same place twice'], answer: 0, explanation: 'Paragraph 1 explains that travellers arrive with different interests.' },
+              { id: 't3-rdg-m2', q: '2. What did Hamed do when mist made part of the path slippery?', options: ['He ignored the weather and ran ahead', 'He paused the group and suggested a safer route', 'He cancelled the entire trip immediately'], answer: 1, explanation: 'Paragraph 3 states he paused the group and suggested a safer route.' }
+            ],
+            gapFill: [
+              { id: 't3-rdg-g1', before: '3. Before starting out, Hamed checked that visitors wore sturdy ', after: ' and brought sun hats. (max 2 words)', accepted: ['hiking shoes', 'shoes'], sampleAnswer: 'hiking shoes' },
+              { id: 't3-rdg-g2', before: '4. Traditional channels called ', after: ' share water fairly among villagers. (max 2 words)', accepted: ['aflaj'], sampleAnswer: 'aflaj' }
+            ],
+            wh: [
+              { id: 't3-rdg-w1', q: '5. How long has Hamed worked as a licensed tour guide?', accepted: ['seven years', '7 years', 'for seven years'], sampleAnswer: 'For seven years.' },
+              { id: 't3-rdg-w2', q: '6. Which personal qualities does Hamed value alongside historical knowledge?', accepted: ['communication', 'patience', 'safety awareness', 'communication, patience, and safety awareness'], sampleAnswer: 'Strong communication, patience, and safety awareness.' }
+            ],
+            tf: [
+              { id: 't3-rdg-tf1', q: '7. Visitors did not need to carry water on the morning trip.', answer: false, explanation: 'False — Hamed checked that everyone carried enough water.' },
+              { id: 't3-rdg-tf2', q: '8. Hamed explained details about local plants and birdlife during the walk.', answer: true, explanation: 'True — paragraph 3 mentions answering questions about local plants and birdlife.' }
+            ]
+          },
+          WRT: {
+            specLabel: 'WRT • Narrative Essay Writing (120–160 words)',
+            instructions: 'Write a well-sequenced narrative essay about a memorable or challenging trip, meal out, or tourist experience. Use a clear introduction, chronological events, and a strong ending.',
+            prompt: 'Write a narrative essay about a memorable meal out or a memorable day trip with family or friends. Describe the setting, what happened step by step, how people reacted, and what you learned or remembered most.',
+            minWords: 100,
+            checklist: [
+              'Engaging introduction setting the scene (who, when, where)',
+              'Clear chronological sequence of events using time/sequence linkers',
+              'Vivid details about sensory impressions, actions, or reactions',
+              'Satisfying conclusion reflecting on the experience'
+            ],
+            modelAnswer: `Last Friday evening, my family decided to try a traditional Omani restaurant in Nizwa to celebrate my brother's exam results. We arrived early so we could enjoy the warm courtyard lighting and the aroma of cardamom coffee and grilled meats.
+
+At first, the restaurant was peaceful, and we ordered grilled fish, spiced rice, and fresh salads. However, twenty minutes later, the dining room suddenly filled up because a large tour group arrived without a prior reservation. Within minutes, the staff became very busy, and our side dishes took longer than expected.
+
+Instead of getting upset, the waiter politely explained the situation and brought complimentary dates and water while we waited. When our main dishes finally arrived, everything was hot, well-seasoned, and generous in portion.
+
+That evening taught me that busy moments happen in hospitality, yet polite communication and good food can turn a slow night into a memorable family memory.`
+          }
+        }
+      },
+      {
+        id: 'theme-4', number: 4, title: 'Travel and Transport',
+        subtitle: 'Aviation & Biofuels, Traffic Congestion, Road Safety, Airport Jobs & Rail Networks',
+        units: 'Units 1–5 • Across Cultures (Spain) • Reading for Pleasure (Shanghai Maglev Train)',
+        grammarFocus: 'Present Perfect vs. Present Perfect Continuous (Duration, Results, Experience, Ongoing Trends)',
+        vocabFocus: 'Aviation, Biofuels, Congestion, Road Rage, Simulator, Conjunctions & Trends',
+        skills: {
+          LST: {
+            specLabel: 'LST • Listening Comprehension (Career Interview: Air Traffic Control)',
+            instructions: 'Listen to the career interview about working in aviation and answer the multiple-choice, short-answer, and true/false questions.',
+            audioTitle: 'Careers in Aviation: Inside the Control Tower',
+            speakerInfo: 'Radio Host & Air Traffic Controller • ~255 words',
+            transcript: [
+              { speaker: 'Host', text: 'Welcome to Careers Today. Tariq has been working as an air traffic controller for over twenty years. Tariq, what does your job involve?' },
+              { speaker: 'Tariq', text: 'We coordinate aircraft safely on the ground and in the air. We give pilots clear instructions on taking off, landing, altitude, and flight paths.' },
+              { speaker: 'Host', text: 'What determines the order in which planes land?' },
+              { speaker: 'Tariq', text: 'Several factors matter, including aircraft size, speed, wind direction, and weather conditions. Safety always comes first.' },
+              { speaker: 'Host', text: 'Is it a stressful job, and what qualities are essential?' },
+              { speaker: 'Tariq', text: 'It can be intense during peak traffic, so calm concentration, teamwork, and a genuine passion for aviation are vital. Despite the pressure, watching flights run smoothly is deeply rewarding.' }
+            ],
+            mcq: [
+              { id: 't4-lst-m1', q: '1. Roughly how long has Tariq worked as an air traffic controller?', options: ['Over twenty years', 'Less than two years', 'Only during holidays'], answer: 0, explanation: 'The host introduces Tariq as working as an air traffic controller for over twenty years.' },
+              { id: 't4-lst-m2', q: '2. Which factor is mentioned as affecting landing order?', options: ['Aircraft size, speed, direction, and weather', 'Passenger seat colours', 'In-flight movie choices'], answer: 0, explanation: 'Tariq mentions size, speed, wind direction, and weather conditions.' },
+              { id: 't4-lst-m3', q: '3. How does Tariq feel about his career overall?', options: ['Deeply rewarding despite pressure', 'Completely dull every day', 'Regretful about choosing aviation'], answer: 0, explanation: 'He says watching flights run smoothly is deeply rewarding.' }
+            ],
+            wh: [
+              { id: 't4-lst-w1', q: '4. Name two flight actions or details Tariq gives pilots instructions about.', accepted: ['taking off', 'landing', 'altitude', 'flight paths', 'take off'], sampleAnswer: 'Taking off, landing, altitude, or flight paths.' },
+              { id: 't4-lst-w2', q: '5. Name one personal quality Tariq says is vital in the control tower.', accepted: ['calm concentration', 'teamwork', 'passion for aviation', 'concentration'], sampleAnswer: 'Calm concentration (or teamwork / passion for aviation).' }
+            ],
+            tf: [
+              { id: 't4-lst-tf1', q: '6. Tariq says speed and schedule convenience are more important than safety.', answer: false, explanation: 'False — he states that safety always comes first.' },
+              { id: 't4-lst-tf2', q: '7. Peak traffic periods can make the job intense.', answer: true, explanation: 'True — Tariq notes it can be intense during peak traffic.' }
+            ]
+          },
+          VCB: {
+            specLabel: 'VCB • Vocabulary in Context (Transport, Fuel & Road Safety)',
+            instructions: 'Select the best vocabulary word to complete each sentence in this transport overview.',
+            passageTitle: 'Cleaner Fuels and Safer Roads',
+            passageParts: [
+              'As global travel expands, airlines are testing sustainable ',
+              ' made from plants or algae to lower carbon ',
+              '. On city streets, heavy traffic during rush hour often causes frustrating ',
+              '. Traffic safety programmes use driving ',
+              ' to train learners in hazard awareness, while speed bumps help slow cars down in ',
+              ' areas.'
+            ],
+            gaps: [
+              { id: 't4-vcb-1', num: 1, options: ['biofuels', 'souvenirs', 'recipes', 'monarchies'], answer: 0, explanation: '"Biofuels" are fuels produced from organic/plant matter.' },
+              { id: 't4-vcb-2', num: 2, options: ['emissions', 'deadlines', 'auditions', 'canyons'], answer: 0, explanation: '"Emissions" refers to gases such as carbon dioxide sent into the air.' },
+              { id: 't4-vcb-3', num: 3, options: ['congestion', 'graduation', 'flavour', 'harvest'], answer: 0, explanation: '"Congestion" means overcrowding of vehicles that slows traffic.' },
+              { id: 't4-vcb-4', num: 4, options: ['simulators', 'glaciers', 'ballots', 'trademarks'], answer: 0, explanation: '"Simulators" are training machines that imitate real driving situations.' },
+              { id: 't4-vcb-5', num: 5, options: ['residential', 'inedible', 'historical', 'arctic'], answer: 0, explanation: '"Residential areas" are neighbourhoods where people live.' }
+            ]
+          },
+          GRM: {
+            specLabel: 'GRM • Grammar in Context (Present Perfect vs. Present Perfect Continuous)',
+            instructions: 'Choose the best tense form to complete each sentence.',
+            dialogueTitle: 'Commuting and Modern Transport',
+            items: [
+              { id: 't4-grm-1', speaker: 'Felicity', before: 'I ', after: ' stuck in traffic for over forty minutes this morning, so I am late.', options: ['have been', 'have been being'], answer: 0, explanation: 'Stative/situation verb "be" in a state continuing up to now uses Present Perfect ("have been").' },
+              { id: 't4-grm-2', speaker: 'Engineer', before: 'Our team ', after: ' test data on sustainable aviation fuel all week.', options: ['has been analysing', 'has analysed all'], answer: 0, explanation: 'Present Perfect Continuous ("has been analysing") emphasizes ongoing effort across a duration ("all week").' },
+              { id: 't4-grm-3', speaker: 'Commuter', before: 'Have you ever ', after: ' on a high-speed maglev train?', options: ['travelled', 'travelling'], answer: 0, explanation: '"Ever + Present Perfect" asks about life experience up to the present.' },
+              { id: 't4-grm-4', speaker: 'Analyst', before: 'The city council ', after: ' just announced new pedestrian crossings near schools.', options: ['has', 'has been having'], answer: 0, explanation: 'Recent completed action with present relevance uses Present Perfect ("has just announced").' },
+              { id: 't4-grm-5', speaker: 'Driver', before: 'Traffic congestion ', after: ' getting heavier during peak morning hours.', options: ['has been', 'have been'], answer: 0, explanation: 'Singular "Traffic congestion" with an ongoing trend uses "has been getting".' }
+            ]
+          },
+          RDG: {
+            specLabel: 'RDG • Reading Comprehension (Informative Text & Cohesive Reference)',
+            instructions: 'Read the passage below carefully and complete all four reading tasks.',
+            readingTitle: 'Modern Rail and Cleaner Commutes',
+            readingText: `Modern transport networks play a vital role in connecting cities, supporting trade, and reducing travel stress. While private cars offer door-to-door convenience, a rapid rise in vehicle numbers on busy roads often leads to congestion, longer journey times, and higher fuel use.
+
+High-speed passenger trains and freight rail systems offer an attractive alternative for busy corridors. Because a single freight train can carry large volumes of goods at once, it can replace dozens of heavy trucks on highways, easing road wear and lowering carbon emissions per tonne transported. Passengers also benefit from predictable schedules and the chance to read or rest rather than focus on stop-and-go traffic.
+
+At the same time, rail projects require careful planning, substantial investment, and integration with buses, metros, and airports so travellers can complete door-to-door journeys smoothly. When public transport is reliable, affordable, and well-connected, cities become cleaner and commuters enjoy calmer daily routines.`,
+            mcq: [
+              { id: 't4-rdg-m1', q: '1. What problem is often caused by a rapid rise in private cars on busy roads?', options: ['Congestion and longer journey times', 'Zero fuel consumption', 'Immediate removal of all highways'], answer: 0, explanation: 'Paragraph 1 notes that a rapid rise in vehicle numbers leads to congestion and longer journey times.' },
+              { id: 't4-rdg-m2', q: '2. What is one advantage of freight trains mentioned in the passage?', options: ['They fly above clouds', 'They can carry large loads and lower emissions per tonne transported', 'They only operate at midnight'], answer: 1, explanation: 'Paragraph 2 explains that freight trains carry large volumes and lower emissions per tonne.' }
+            ],
+            gapFill: [
+              { id: 't4-rdg-g1', before: '3. Rail projects need integration with buses, metros, and ', after: ' for smooth journeys. (max 2 words)', accepted: ['airports'], sampleAnswer: 'airports' },
+              { id: 't4-rdg-g2', before: '4. Reliable and affordable public transport helps cities become ', after: '. (max 2 words)', accepted: ['cleaner'], sampleAnswer: 'cleaner' }
+            ],
+            wh: [
+              { id: 't4-rdg-w1', q: '5. How can train passengers use their travel time instead of driving?', accepted: ['read', 'rest', 'read or rest'], sampleAnswer: 'They can read or rest instead of focusing on stop-and-go traffic.' },
+              { id: 't4-rdg-w2', q: '6. What do freight trains help reduce on highways?', accepted: ['road wear', 'carbon emissions', 'heavy trucks', 'road wear and lowering carbon emissions'], sampleAnswer: 'Road wear and carbon emissions per tonne transported.' }
+            ],
+            tf: [
+              { id: 't4-rdg-tf1', q: '7. Rail systems need no planning or connection to other forms of transport.', answer: false, explanation: 'False — paragraph 3 states they require planning and integration with other transport.' },
+              { id: 't4-rdg-tf2', q: '8. Predictable schedules are listed as a benefit for passengers.', answer: true, explanation: 'True — paragraph 2 mentions predictable schedules.' }
+            ]
+          },
+          WRT: {
+            specLabel: 'WRT • Informative Essay / Data Summary Writing (120–160 words)',
+            instructions: 'Write an informative essay explaining the benefits and challenges of modern transport (such as rail networks, biofuels, or road safety). Use clear topic sentences and linking conjunctions.',
+            prompt: 'Modern transport projects and cleaner fuels are reshaping how people and goods travel. Write an informative essay explaining the benefits of modernising transport and why road safety and planning remain important.',
+            minWords: 100,
+            checklist: [
+              'Clear introduction stating the main topic and purpose of the essay',
+              'Organized body paragraphs with clear main ideas and supporting examples',
+              'Effective use of conjunctions for addition, contrast, and result',
+              'Clear conclusion summarizing key points'
+            ],
+            modelAnswer: `Modernising transport systems is essential for supporting economic growth, connecting communities, and reducing everyday travel stress. As cities expand, investing in efficient rail links, upgraded roads, and cleaner fuels helps goods and passengers move more reliably.
+
+First, modern rail and public transit offer major economic and environmental advantages. Trains can move large loads efficiently and help reduce road congestion and vehicle emissions. Furthermore, better connections between ports, airports, and towns make trade faster and give commuters a comfortable alternative to driving in heavy traffic.
+
+However, new infrastructure alone cannot solve every transport challenge. Drivers and passengers must still follow road safety rules, avoid speeding, and stay attentive in busy areas. As a result, combining modern transport projects with strict safety habits and smart city planning creates safer, cleaner, and more productive journeys for everyone.`
+          }
+        }
+      }
+    ];
+
+    const state = {
+      activeThemeId: 'theme-1', activeSkill: 'RDG',
+      responses: {}, checked: {},
+      transcriptOpen: false, playCount: 0, isSpeaking: false,
+      writingDrafts: {}, writingChecks: {}
+    };
+    const STORE_KEY = 'oman_g12a_exam_hub_v2';
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (!raw) return;
+        const p = JSON.parse(raw);
+        if (p.activeThemeId) state.activeThemeId = p.activeThemeId;
+        if (p.activeSkill) state.activeSkill = p.activeSkill;
+        if (p.responses) state.responses = p.responses;
+        if (p.checked) state.checked = p.checked;
+        if (p.writingDrafts) state.writingDrafts = p.writingDrafts;
+        if (p.writingChecks) state.writingChecks = p.writingChecks;
+      } catch (err) { console.warn('Could not load saved state:', err); }
+    }
+    function saveState() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify({
+          activeThemeId: state.activeThemeId, activeSkill: state.activeSkill,
+          responses: state.responses, checked: state.checked,
+          writingDrafts: state.writingDrafts, writingChecks: state.writingChecks
+        }));
+      } catch (err) { console.warn('Could not save state:', err); }
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const palette = {
+        info: 'bg-[#093f4c] text-white border-[#0f5c6e]',
+        success: 'bg-[#0f5c6e] text-white border-[#177a91]',
+        warning: 'bg-[#9e1b32] text-white border-[#7a1225]'
+      };
+      toast.className = `px-4 py-2.5 rounded-xl border text-xs sm:text-sm font-medium shadow-lg transition-all ${palette[type] || palette.info}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => { toast.classList.add('opacity-0'); setTimeout(() => toast.remove(), 250); }, 2600);
+    }
+
+    function getActiveTheme() {
+      return CURRICULUM_DATA.find(t => t.id === state.activeThemeId) || CURRICULUM_DATA[0];
+    }
+
+    function isTextAnswerMatch(userVal, acceptedList = []) {
+      if (!userVal || typeof userVal !== 'string') return false;
+      const clean = userVal.trim().toLowerCase().replace(/[.,!?]+$/g, '');
+      if (!clean) return false;
+      return acceptedList.some(acc => clean.includes(acc.toLowerCase()));
+    }
+
+    function calculateScore() {
+      let correct = 0, total = 0;
+      CURRICULUM_DATA.forEach(theme => {
+        ['LST', 'VCB', 'GRM', 'RDG'].forEach(k => {
+          const s = theme.skills[k];
+          if (!s) return;
+          ['mcq', 'gaps', 'items'].forEach(a => {
+            (s[a] || []).forEach(item => {
+              total += 1;
+              if (state.checked[item.id] && Number(state.responses[item.id]) === item.answer) correct += 1;
+            });
+          });
+          ['gapFill', 'wh'].forEach(a => {
+            (s[a] || []).forEach(item => {
+              total += 1;
+              if (state.checked[item.id] && isTextAnswerMatch(state.responses[item.id], item.accepted)) correct += 1;
+            });
+          });
+          (s.tf || []).forEach(item => {
+            total += 1;
+            if (state.checked[item.id] && state.responses[item.id] === item.answer) correct += 1;
+          });
+        });
+      });
+      return { correct, total };
+    }
+
+    function stopSpeech() {
+      if ('speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch (_) {} }
+      state.isSpeaking = false;
+      updateAudioButtons();
+    }
+
+    function playListeningScript(transcript) {
+      if (!('speechSynthesis' in window)) {
+        state.transcriptOpen = true;
+        renderWorkspace();
+        showToast('Browser audio unavailable — transcript opened automatically.', 'warning');
+        return;
+      }
+      stopSpeech();
+      const fullText = transcript.map(l => `${l.speaker} says: ${l.text}`).join(' ');
+      const u = new SpeechSynthesisUtterance(fullText);
+      u.lang = 'en-GB';
+      u.rate = 0.96;
+      state.isSpeaking = true;
+      state.playCount += 1;
+      updateAudioButtons();
+      document.getElementById('footer-status').textContent = `Playing audio (Play #${state.playCount})...`;
+      u.onend = () => {
+        state.isSpeaking = false;
+        updateAudioButtons();
+        document.getElementById('footer-status').textContent = `Audio finished • Played ${state.playCount} time(s)`;
+      };
+      u.onerror = () => {
+        state.isSpeaking = false;
+        updateAudioButtons();
+        document.getElementById('footer-status').textContent = 'Ready for practice';
+      };
+      try { window.speechSynthesis.speak(u); } catch (_) { state.isSpeaking = false; updateAudioButtons(); }
+    }
+
+    function updateAudioButtons() {
+      const playBtn = document.getElementById('btn-play-audio');
+      const stopBtn = document.getElementById('btn-stop-audio');
+      const countBadge = document.getElementById('audio-play-count');
+      if (playBtn) { playBtn.disabled = state.isSpeaking; playBtn.classList.toggle('opacity-60', state.isSpeaking); }
+      if (stopBtn) stopBtn.classList.toggle('hidden', !state.isSpeaking);
+      if (countBadge) countBadge.textContent = `Listens: ${state.playCount}`;
+    }
+
+    function renderThemeTabs() {
+      const container = document.getElementById('theme-tabs');
+      container.innerHTML = CURRICULUM_DATA.map(theme => {
+        const active = theme.id === state.activeThemeId;
+        return `
+          <button type="button" data-theme-id="${theme.id}" class="theme-tab-btn shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 ${active ? 'bg-[#9e1b32] text-white shadow-sm' : 'bg-white text-slate-800 hover:bg-[#fbf7f0] border border-[#e2d5be]'}">
+            <span class="w-5 h-5 rounded-full text-xs flex items-center justify-center font-bold ${active ? 'bg-white/20 text-white' : 'bg-[#f2eadc] text-[#9e1b32]'}">${theme.number}</span>
+            <span>Theme ${theme.number}: ${theme.title}</span>
+          </button>`;
+      }).join('');
+      container.querySelectorAll('.theme-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          stopSpeech();
+          state.activeThemeId = btn.dataset.themeId;
+          state.transcriptOpen = false;
+          saveState();
+          renderAll();
+        });
+      });
+    }
+
+    function renderThemeBanner() {
+      const theme = getActiveTheme();
+      document.getElementById('theme-banner').innerHTML = `
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="space-y-1.5">
+            <div class="inline-flex items-center gap-2 text-xs font-semibold text-[#093f4c] bg-[#e8f3f5] border border-[#b9dce3] px-3 py-1 rounded-full"><span>${theme.units}</span></div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Theme ${theme.number} — ${theme.title}</h2>
+            <p class="text-sm text-slate-600">${theme.subtitle}</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 lg:max-w-md w-full text-xs">
+            <div class="p-3 rounded-xl bg-[#fbf7f0] border border-[#e2d5be]"><p class="font-bold text-[#9e1b32]">Grammar Focus</p><p class="text-slate-700 mt-0.5">${theme.grammarFocus}</p></div>
+            <div class="p-3 rounded-xl bg-[#fbf7f0] border border-[#e2d5be]"><p class="font-bold text-[#093f4c]">Vocabulary &amp; Skills</p><p class="text-slate-700 mt-0.5">${theme.vocabFocus}</p></div>
+          </div>
+        </div>`;
+    }
+
+    function renderSkillTabs() {
+      const skills = [
+        { key: 'LST', name: 'Listening' }, { key: 'VCB', name: 'Vocabulary' },
+        { key: 'GRM', name: 'Grammar' }, { key: 'RDG', name: 'Reading' }, { key: 'WRT', name: 'Writing' }
+      ];
+      const container = document.getElementById('skill-tabs');
+      container.innerHTML = skills.map(s => {
+        const active = state.activeSkill === s.key;
+        return `
+          <button type="button" data-skill="${s.key}" class="skill-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 ${active ? 'bg-[#093f4c] text-white shadow-sm' : 'bg-[#f2eadc] text-slate-800 hover:bg-[#e7dac2]'}">
+            <span class="font-extrabold tracking-wide ${active ? 'text-amber-200' : 'text-[#9e1b32]'}">${s.key}</span>
+            <span>${s.name}</span>
+          </button>`;
+      }).join('');
+      container.querySelectorAll('.skill-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          stopSpeech();
+          state.activeSkill = btn.dataset.skill;
+          saveState();
+          renderSkillTabs();
+          renderWorkspace();
+        });
+      });
+    }
+
+    function renderWorkspace() {
+      const theme = getActiveTheme();
+      const skillData = theme.skills[state.activeSkill];
+      const workspace = document.getElementById('workspace');
+      if (!skillData) {
+        workspace.innerHTML = `<div class="bg-white rounded-2xl border border-[#e2d5be] p-6 text-sm text-slate-600">No items available for this section.</div>`;
+        return;
+      }
+      const k = state.activeSkill;
+      if (k === 'LST') { workspace.innerHTML = renderListeningView(theme, skillData); bindInteractiveEvents(theme, 'LST'); }
+      else if (k === 'VCB') { workspace.innerHTML = renderVocabularyView(theme, skillData); bindInteractiveEvents(theme, 'VCB'); }
+      else if (k === 'GRM') { workspace.innerHTML = renderGrammarView(theme, skillData); bindInteractiveEvents(theme, 'GRM'); }
+      else if (k === 'RDG') { workspace.innerHTML = renderReadingView(theme, skillData); bindInteractiveEvents(theme, 'RDG'); }
+      else if (k === 'WRT') { workspace.innerHTML = renderWritingView(theme, skillData); bindWritingEvents(theme); }
+      updateHeaderScore();
+    }
+
+    function renderSectionHeader(d) {
+      return `
+        <div class="bg-white rounded-2xl border border-[#e2d5be] p-5 sm:p-6 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[#f2eadc]">
+            <h3 class="text-base sm:text-lg font-bold text-slate-900">${d.specLabel}</h3>
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-[#f2eadc] text-[#9e1b32] self-start sm:self-auto">Exam-Style Practice</span>
+          </div>
+          <p class="text-sm text-slate-600 mt-3 leading-relaxed">${d.instructions}</p>
+        </div>`;
+    }
+
+    function optionStyle(chosen, isChecked, isAnswer) {
+      let s = 'bg-white border-[#e2d5be] text-slate-800 hover:border-[#0f5c6e] hover:bg-[#f2eadc]/50';
+      if (chosen && !isChecked) s = 'bg-[#093f4c] border-[#093f4c] text-white';
+      else if (isChecked && isAnswer) s = 'bg-[#0f5c6e] border-[#0f5c6e] text-white';
+      else if (chosen && isChecked && !isAnswer) s = 'bg-[#9e1b32] border-[#9e1b32] text-white';
+      return s;
+    }
+    function cardBorder(isChecked, isCorrect, wrong = 'border-rose-300 bg-rose-50/40') {
+      return isChecked ? (isCorrect ? 'border-emerald-300 bg-emerald-50/40' : wrong) : 'border-[#e2d5be] bg-[#fbf7f0]/70';
+    }
+
+    function renderMcqList(items = []) {
+      return items.map(item => {
+        const selected = state.responses[item.id];
+        const isChecked = !!state.checked[item.id];
+        const isCorrect = isChecked && Number(selected) === item.answer;
+        return `
+          <div class="p-4 rounded-xl border ${cardBorder(isChecked, isCorrect)} space-y-3">
+            <p class="text-sm font-semibold text-slate-900">${item.q}</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+              ${item.options.map((opt, idx) => `
+                <button type="button" data-qid="${item.id}" data-opt-idx="${idx}" class="mcq-option-btn text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm font-medium transition flex items-start gap-2.5 ${optionStyle(selected !== undefined && Number(selected) === idx, isChecked, idx === item.answer)}">
+                  <span class="font-bold shrink-0">${String.fromCharCode(65 + idx)}.</span><span>${opt}</span>
+                </button>`).join('')}
+            </div>
+            ${isChecked ? `
+              <div class="text-xs rounded-lg p-2.5 ${isCorrect ? 'bg-[#e8f3f5] text-[#093f4c]' : 'bg-[#fdf2f4] text-[#9e1b32]'}">
+                <span class="font-bold">${isCorrect ? 'Correct!' : `Incorrect (Answer: ${String.fromCharCode(65 + item.answer)}).`}</span>
+                <span> ${item.explanation}</span>
+              </div>` : ''}
+          </div>`;
+      }).join('');
+    }
+
+    function renderShortAnswerList(items = []) {
+      return items.map(item => {
+        const val = state.responses[item.id] || '';
+        const isChecked = !!state.checked[item.id];
+        const isCorrect = isChecked && isTextAnswerMatch(val, item.accepted);
+        return `
+          <div class="p-4 rounded-xl border ${cardBorder(isChecked, isCorrect, 'border-amber-300 bg-amber-50/40')} space-y-2.5">
+            <label for="${item.id}" class="block text-sm font-semibold text-slate-900">${item.q}</label>
+            <input id="${item.id}" type="text" value="${escapeHtml(val)}" data-qid="${item.id}" placeholder="Write a brief, accurate answer..." class="short-input w-full px-3.5 py-2.5 rounded-xl border border-[#d6c6aa] bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0f5c6e]" />
+            ${isChecked ? `
+              <div class="text-xs rounded-lg p-2.5 ${isCorrect ? 'bg-[#e8f3f5] text-[#093f4c]' : 'bg-[#f2eadc] text-slate-900'}">
+                <span class="font-bold">${isCorrect ? 'Good answer!' : 'Model answer:'}</span><span> ${item.sampleAnswer}</span>
+              </div>` : ''}
+          </div>`;
+      }).join('');
+    }
+
+    function renderTrueFalseList(items = []) {
+      return items.map(item => {
+        const selected = state.responses[item.id];
+        const isChecked = !!state.checked[item.id];
+        const isCorrect = isChecked && selected === item.answer;
+        return `
+          <div class="p-4 rounded-xl border ${cardBorder(isChecked, isCorrect)} space-y-3">
+            <p class="text-sm font-semibold text-slate-900">${item.q}</p>
+            <div class="flex items-center gap-3">
+              ${[true, false].map(b => `
+                <button type="button" data-qid="${item.id}" data-tf="${b}" class="tf-btn px-4 py-2 rounded-xl border text-xs sm:text-sm font-bold transition ${optionStyle(selected === b, isChecked, item.answer === b)}">${b ? 'TRUE' : 'FALSE'}</button>`).join('')}
+            </div>
+            ${isChecked ? `<div class="text-xs rounded-lg p-2.5 ${isCorrect ? 'bg-[#e8f3f5] text-[#093f4c]' : 'bg-[#fdf2f4] text-[#9e1b32]'}">${item.explanation}</div>` : ''}
+          </div>`;
+      }).join('');
+    }
+
+    function renderCheckActionRow() {
+      return `
+        <div class="pt-3 flex flex-wrap items-center justify-between gap-3">
+          <p class="text-xs text-slate-500">Select or enter your answers, then click Check Answers for instant feedback.</p>
+          <button type="button" class="btn-check-answers px-5 py-2.5 rounded-xl bg-[#9e1b32] hover:bg-[#7a1225] text-white text-xs sm:text-sm font-bold shadow-sm transition">Check Answers</button>
+        </div>`;
+    }
+
+    function renderListeningView(theme, data) {
+      return `
+        ${renderSectionHeader(data)}
+        <div style="background: linear-gradient(135deg, var(--book-teal-dark) 0%, var(--book-crimson-dark) 100%);" class="text-white rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <span class="text-xs font-semibold uppercase tracking-wider text-amber-200">Audio Recording</span>
+              <h4 class="text-base sm:text-lg font-bold">${data.audioTitle}</h4>
+              <p class="text-xs text-white/80">${data.speakerInfo}</p>
+            </div>
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <span id="audio-play-count" class="px-3 py-1.5 rounded-xl bg-white/15 text-xs font-semibold text-white">Listens: ${state.playCount}</span>
+              <button id="btn-play-audio" type="button" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs sm:text-sm transition flex items-center gap-2 shadow-sm">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg><span>Play Audio</span>
+              </button>
+              <button id="btn-stop-audio" type="button" class="${state.isSpeaking ? '' : 'hidden'} px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-semibold text-xs sm:text-sm transition">Stop</button>
+              <button id="btn-toggle-transcript" type="button" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs sm:text-sm transition">${state.transcriptOpen ? 'Hide Script' : 'Show Script'}</button>
+            </div>
+          </div>
+          ${state.transcriptOpen ? `
+            <div class="bg-black/25 border border-white/15 rounded-xl p-4 space-y-2 text-xs sm:text-sm text-white/95">
+              <p class="font-bold text-amber-200 text-xs uppercase tracking-wide">Listening Script / Transcript</p>
+              ${data.transcript.map(l => `<p><span class="font-bold text-white">${l.speaker}:</span> ${l.text}</p>`).join('')}
+            </div>` : ''}
+        </div>
+        <div class="bg-white rounded-2xl border border-[#e2d5be] p-5 sm:p-6 shadow-sm space-y-4">
+          <h4 class="text-base font-bold text-slate-900">Task 1: Multiple-Choice Questions</h4>${renderMcqList(data.mcq)}
+        </div>
+        <div class="bg-white rounded-2xl border border-[#e2d5be] p-5 sm:p-6 shadow-sm space-y-4">
+          <h4 class="text-base font-bold text-slate-900">Task 2: Short-Answer Questions</h4>${renderShortAnswerList(data.wh)}
+        </div>
+        <div class="bg-white rounded-2xl border border-[#e2d5be] p-5 sm:p-6 shadow-sm space-y-4">
+          <h4 class="text-base font-bold text-slate-900">Task 3: True or False</h4>${renderTrueFalseList(data.tf)}${renderCheckActionRow()}
+        </div>`;
+    }
+
+    function renderVocabularyView(theme, data) {
+      return `
+        ${renderSectionHeader(data)}
+        <div class="bg-white rounded-2xl border border-[#e2d5be] p-5 sm:p-6 shadow-sm space-y-5">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-[#9e1b32]">Reading Passage with Gaps</span>
+            <h4 class="text-lg font-bold text-slate-900 mt-1">${data.passageTitle}</h4>
+          </div>
+          <div class="p-4 sm:p-5 rounded-xl bg-[#fbf7f0] border border-[#e2d5be] text-sm sm:text-base leading-8 text-slate-800">
+            ${data.passageParts.map((part, i) => {
+              const gap = data.gaps[i];
+              if (!gap) return `<span>${part}</span>`;
+              const ci = state.responses[gap.id];
+              const word = ci !== undefined ? gap.options[Number(ci)] : '_____';
+              const isChecked = !!state.checked[gap.id];
+              const isCorrect = isChecked && Number(ci) === gap.answer;
+              let badge = 'bg-[#e8f3f5] text-[#093f4c] border-[#b9dce3]';
+              if (isChecked) badge = isCorrect ? 'bg-[#0f5c6e] text-white border-[#093f4c]' : 'bg-[#9e1b32] text-white border-[#7a1225]';
+              return `<span>${part}</span><span class="inline-flex items-center px-2.5 py-0.5 mx-0.5 rounded-lg border text-xs sm:text-sm font-bold ${badge}">[${gap.num}] ${word}</span>`;
+            }).join('')}
+          </div>
+          <div class="space-y-4">
+            ${data.gaps.map(gap => {
+              const selected = state.responses[gap.id];
+              const isChecked = !!state.checked[gap.id];
+              const isCorrect = isChecked && Number(selected) === gap.answer;
+              return `
+                <div class="p-4 rounded-xl border ${cardBorder(isChecked, isCorrect)} space-y-2.5">
+                  <p class="text-sm font-bold text-slate-900">Gap ${gap.num}</p>
+                  <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                    ${gap.options.map((opt, idx) => `
+                      <button type="button" data-qid="${gap.id}" data-opt-idx="${idx}" class="mcq-option-btn px-3 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition text-center ${optionStyle(selected !== undefined && Number(selected) === idx, isChecked, idx === gap.answer)}">${opt}</button>`).join('')}
+                  </div>
+                  ${isChecked ? `<p class="text-xs text-slate-700 bg-[#f2eadc] rounded-lg p-2.5"><span class="font-bold">${isCorrect ? 'Correct:' : `Correct word: "${gap.options[gap.answer]}".`}</span> ${gap.explanation}</p>` : ''}
+                </div>`;
+            }).join('')}
+          </div>
+          ${renderCheckActionRow()}
+        </div>`;
+    }
+
+    function renderGrammarView(theme, data) {
+      return `
+        ${renderSectionHeader(data)}
+        <div class="bg-white rounded-2xl border border-[#e2d5be] p-5 sm:p-6 shadow-sm space-y-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-[#9e1b32]">Target Structure: ${theme.grammarFocus}</span>
+            <h4 class="text-lg font-bold text-slate-900 mt-0.5">${data.dialogueTitle}</h4>
+          </div>
+          <div class="space-y-3.5">
+            ${data.items.map((item, idx) => {
+              const selected = state.responses[item.id];
+              const isChecked = !!state.checked[item.id];
+              const isCorrect = isChecked && Number(selected) === item.answer;
+              const chosenText = selected !== undefined ? item.options[Number(selected)] : '______';
+              return `
+                <div class="p-4 rounded-xl border ${cardBorder(isChecked, isCorrect)} space-y-3">
+                  <div class="text-sm sm:text-base text-slate-900 leading-relaxed">
+                    <span class="font-bold text-[#9e1b32]">${idx + 1}. ${item.speaker}:</span>
+                    <span> “${item.before}</span>
+                    <span class="inline-block px-2.5 py-0.5 rounded-md font-bold bg-[#e8f3f5] text-[#093f4c] border border-[#b9dce3]">${chosenText}</span>
+                    <span>${item.after}”</span>
+                  </div>
+                  <div class="flex flex-wrap gap-2.5">
+                    ${item.options.map((opt, oi) => `
+                      <button type="button" data-qid="${item.id}" data-opt-idx="${oi}" class="mcq-option-btn px-4 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition ${optionStyle(selected !== undefined && Number(selected) === oi, isChecked, oi === item.answer)}">${opt}</button>`).join('')}
+                  </div>
+                  ${isChecked ? `<p class="text-xs rounded-lg p-2.5 ${isCorrect ? 'bg-[#e8f3f5] text-[#093f4c]' : 'bg-[#fdf2f4] text-[#9e1b32]'}"><span class="font-bold">${isCorrect ? 'Correct!' : `Answer: “${item.options[item.answer]}”.`}</span> ${item.explanation}</p>` : ''}
+                </div>`;
+            }).join('')}
+          </div>
+          ${renderCheckActionRow()}
+        </div>`;
+    }
+
+    function renderReadingView(theme, data) {
+      const paragraphs = data.readingText.split('\n\n').map(p => `<p class="mb-3.5 last:mb-0">${p}</p>`).join('');
+      return `
+        ${renderSectionHeader(data)}
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <article class="lg:col-span-5 bg-white rounded-2xl border border-[#e2d5be] p-5 sm:p-6 shadow-sm lg:sticky lg:top-28 space-y-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#9e1b32]">Reading Passage</span>
+            <h4 class="text-lg font-extrabold text-slate-900">${data.readingTitle}</h4>
+            <div class="text-sm text-slate-700 leading-relaxed pt-2 border-t border-[#f2eadc]">${paragraphs}</div>
+          </article>
+          <div class="lg:col-span-7 space-y-5">
+            <div class="bg-white rounded-2xl border border-[#e2d5be] p-5 shadow-sm space-y-3.5">
+              <h4 class="text-base font-bold text-slate-900">Task 1: Multiple-Choice Questions</h4>${renderMcqList(data.mcq)}
+            </div>
+            <div class="bg-white rounded-2xl border border-[#e2d5be] p-5 shadow-sm space-y-3.5">
+              <h4 class="text-base font-bold text-slate-900">Task 2: Gap-Fill (No More Than 2 Words)</h4>
+              ${data.gapFill.map(item => {
+                const val = state.responses[item.id] || '';
+                const isChecked = !!state.checked[item.id];
+                const isCorrect = isChecked && isTextAnswerMatch(val, item.accepted);
+                return `
+                  <div class="p-4 rounded-xl border ${cardBorder(isChecked, isCorrect, 'border-amber-300 bg-amber-50/40')} space-y-2.5">
+                    <p class="text-sm text-slate-900 leading-relaxed">
+                      <span class="font-semibold">${item.before}</span>
+                      <input type="text" value="${escapeHtml(val)}" data-qid="${item.id}" placeholder="1–2 words" class="short-input inline-block w-40 px-2.5 py-1 mx-1 rounded-lg border border-[#d6c6aa] bg-white text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0f5c6e]" />
+                      <span class="font-semibold">${item.after}</span>
+                    </p>
+                    ${isChecked ? `<p class="text-xs rounded-lg p-2 ${isCorrect ? 'bg-[#e8f3f5] text-[#093f4c]' : 'bg-[#f2eadc] text-slate-900'}"><span class="font-bold">${isCorrect ? 'Correct!' : 'Accepted answer:'}</span> ${item.sampleAnswer}</p>` : ''}
+                  </div>`;
+              }).join('')}
+            </div>
+            <div class="bg-white rounded-2xl border border-[#e2d5be] p-5 shadow-sm space-y-3.5">
+              <h4 class="text-base font-bold text-slate-900">Task 3: Short-Answer Questions</h4>${renderShortAnswerList(data.wh)}
+            </div>
+            <div class="bg-white rounded-2xl border border-[#e2d5be] p-5 shadow-sm space-y-3.5">
+              <h4 class="text-base font-bold text-slate-900">Task 4: True or False</h4>${renderTrueFalseList(data.tf)}${renderCheckActionRow()}
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function renderWritingView(theme, data) {
+      const draft = state.writingDrafts[theme.id] || '';
+      const words = draft.trim() ? draft.trim().split(/\s+/).length : 0;
+      const meetsMin = words >= data.minWords;
+      const checks = state.writingChecks[theme.id] || data.checklist.map(() => false);
+      return `
+        ${renderSectionHeader(data)}
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-5 space-y-5">
+            <div class="bg-white rounded-2xl border border-[#e2d5be] p-5 sm:p-6 shadow-sm space-y-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-[#9e1b32]">Writing Prompt</span>
+              <h4 class="text-base sm:text-lg font-bold text-slate-900">Theme ${theme.number} Writing Task</h4>
+              <p class="text-sm text-slate-700 leading-relaxed">${data.prompt}</p>
+            </div>
+            <div class="bg-white rounded-2xl border border-[#e2d5be] p-5 sm:p-6 shadow-sm space-y-3">
+              <h4 class="text-sm font-bold text-[#093f4c] uppercase tracking-wide">Self-Check Criteria</h4>
+              <div class="space-y-2.5">
+                ${data.checklist.map((c, idx) => `
+                  <label class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 cursor-pointer">
+                    <input type="checkbox" data-check-idx="${idx}" ${checks[idx] ? 'checked' : ''} class="writing-check mt-1 rounded border-slate-300 text-[#0f5c6e] focus:ring-[#0f5c6e]" />
+                    <span>${c}</span>
+                  </label>`).join('')}
+              </div>
+            </div>
+          </div>
+          <div class="lg:col-span-7 space-y-5">
+            <div class="bg-white rounded-2xl border border-[#e2d5be] p-5 sm:p-6 shadow-sm space-y-4">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <label for="writing-textarea" class="text-sm font-bold text-slate-900">Your Response</label>
+                <div class="flex items-center gap-2 text-xs font-semibold">
+                  <span id="word-count-badge" class="px-3 py-1 rounded-full border ${meetsMin ? 'bg-[#e8f3f5] text-[#093f4c] border-[#b9dce3]' : 'bg-[#fdf2f4] text-[#9e1b32] border-[#f2c4cd]'}">Words: ${words} / ${data.minWords}+ min</span>
+                </div>
+              </div>
+              <textarea id="writing-textarea" rows="10" placeholder="Write your response here. Aim for at least ${data.minWords} words with clear paragraphs..." class="w-full p-4 rounded-xl border border-[#d6c6aa] bg-[#fbf7f0]/60 text-sm text-slate-900 leading-relaxed focus:outline-none focus:ring-2 focus:ring-[#0f5c6e] focus:bg-white">${escapeHtml(draft)}</textarea>
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <button id="btn-toggle-model" type="button" class="px-4 py-2 rounded-xl bg-[#093f4c] hover:bg-[#0f5c6e] text-white text-xs sm:text-sm font-semibold transition">View Model Response</button>
+                <button id="btn-save-draft" type="button" class="px-4 py-2 rounded-xl bg-[#9e1b32] hover:bg-[#7a1225] text-white text-xs sm:text-sm font-semibold transition">Save Draft</button>
+              </div>
+              <div id="model-answer-box" class="hidden p-4 sm:p-5 rounded-xl bg-[#fbf7f0] border border-[#e2d5be] space-y-2">
+                <p class="text-xs font-bold uppercase tracking-wider text-[#9e1b32]">Sample Band-Level Response</p>
+                <div class="text-sm text-slate-800 leading-relaxed whitespace-pre-line">${data.modelAnswer}</div>
+              </div>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function bindInteractiveEvents(theme, skillKey) {
+      const workspace = document.getElementById('workspace');
+      const playBtn = document.getElementById('btn-play-audio');
+      const stopBtn = document.getElementById('btn-stop-audio');
+      const transcriptBtn = document.getElementById('btn-toggle-transcript');
+      if (playBtn) playBtn.addEventListener('click', () => playListeningScript(theme.skills.LST.transcript));
+      if (stopBtn) stopBtn.addEventListener('click', () => { stopSpeech(); document.getElementById('footer-status').textContent = 'Audio stopped'; });
+      if (transcriptBtn) transcriptBtn.addEventListener('click', () => { state.transcriptOpen = !state.transcriptOpen; renderWorkspace(); });
+
+      workspace.querySelectorAll('.mcq-option-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.responses[btn.dataset.qid] = Number(btn.dataset.optIdx);
+          state.checked[btn.dataset.qid] = false;
+          saveState();
+          renderWorkspace();
+        });
+      });
+      workspace.querySelectorAll('.tf-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.responses[btn.dataset.qid] = btn.dataset.tf === 'true';
+          state.checked[btn.dataset.qid] = false;
+          saveState();
+          renderWorkspace();
+        });
+      });
+      workspace.querySelectorAll('.short-input').forEach(input => {
+        input.addEventListener('input', () => {
+          state.responses[input.dataset.qid] = input.value;
+          state.checked[input.dataset.qid] = false;
+          saveState();
+          updateHeaderScore();
+        });
+      });
+      workspace.querySelectorAll('.btn-check-answers').forEach(btn => {
+        btn.addEventListener('click', () => {
+          collectSectionQuestionIds(theme.skills[skillKey]).forEach(id => { state.checked[id] = true; });
+          saveState();
+          renderWorkspace();
+          showToast('Answers checked — review explanations below.', 'success');
+        });
+      });
+    }
+
+    function bindWritingEvents(theme) {
+      const textarea = document.getElementById('writing-textarea');
+      const badge = document.getElementById('word-count-badge');
+      const minWords = theme.skills.WRT.minWords;
+      const modelBtn = document.getElementById('btn-toggle-model');
+      const modelBox = document.getElementById('model-answer-box');
+      const saveBtn = document.getElementById('btn-save-draft');
+
+      if (textarea) {
+        textarea.addEventListener('input', () => {
+          state.writingDrafts[theme.id] = textarea.value;
+          const count = textarea.value.trim() ? textarea.value.trim().split(/\s+/).length : 0;
+          if (badge) {
+            badge.textContent = `Words: ${count} / ${minWords}+ min`;
+            badge.className = `px-3 py-1 rounded-full border text-xs font-semibold ${count >= minWords ? 'bg-[#e8f3f5] text-[#093f4c] border-[#b9dce3]' : 'bg-[#fdf2f4] text-[#9e1b32] border-[#f2c4cd]'}`;
+          }
+          saveState();
+        });
+      }
+      if (modelBtn && modelBox) {
+        modelBtn.addEventListener('click', () => {
+          const hidden = modelBox.classList.toggle('hidden');
+          modelBtn.textContent = hidden ? 'View Model Response' : 'Hide Model Response';
+        });
+      }
+      if (saveBtn) saveBtn.addEventListener('click', () => { saveState(); showToast('Writing draft saved locally.', 'success'); });
+      document.querySelectorAll('.writing-check').forEach(chk => {
+        chk.addEventListener('change', () => {
+          const current = state.writingChecks[theme.id] || theme.skills.WRT.checklist.map(() => false);
+          current[Number(chk.dataset.checkIdx)] = chk.checked;
+          state.writingChecks[theme.id] = current;
+          saveState();
+        });
+      });
+    }
+
+    function collectSectionQuestionIds(section) {
+      const ids = [];
+      ['mcq', 'gaps', 'items', 'gapFill', 'wh', 'tf'].forEach(key => {
+        if (Array.isArray(section[key])) section[key].forEach(item => ids.push(item.id));
+      });
+      return ids;
+    }
+
+    function resetCurrentSection() {
+      stopSpeech();
+      const theme = getActiveTheme();
+      const section = theme.skills[state.activeSkill];
+      if (!section) return;
+      if (state.activeSkill === 'WRT') {
+        delete state.writingDrafts[theme.id];
+        delete state.writingChecks[theme.id];
+      } else {
+        collectSectionQuestionIds(section).forEach(id => { delete state.responses[id]; delete state.checked[id]; });
+      }
+      saveState();
+      renderWorkspace();
+      showToast(`${state.activeSkill} practice cleared for Theme ${theme.number}.`, 'info');
+    }
+
+    function updateHeaderScore() {
+      const { correct, total } = calculateScore();
+      const el = document.getElementById('header-score');
+      if (el) el.textContent = `${correct} / ${total}`;
+    }
+
+    function escapeHtml(str = '') {
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function renderAll() {
+      renderThemeTabs();
+      renderThemeBanner();
+      renderSkillTabs();
+      renderWorkspace();
+      updateHeaderScore();
+    }
+
+    const specModal = document.getElementById('spec-modal');
+    document.getElementById('btn-spec-modal').addEventListener('click', () => { specModal.classList.remove('hidden'); specModal.classList.add('flex'); });
+    document.getElementById('btn-close-spec').addEventListener('click', () => { specModal.classList.add('hidden'); specModal.classList.remove('flex'); });
+    specModal.addEventListener('click', (e) => {
+      if (e.target.id === 'spec-modal') { specModal.classList.add('hidden'); specModal.classList.remove('flex'); }
+    });
+    document.getElementById('btn-reset-section').addEventListener('click', resetCurrentSection);
+
+    loadState();
+    renderAll();
+  </script>
+</body>
+</html>
